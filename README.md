@@ -169,6 +169,9 @@ through all of them, and **Changed only** shows what differs from the defaults.
   shell's own panels.
 - **Omarchy 4.5.** The panel opens off the bar there too, where the bar window spans the
   whole screen.
+- **Omarchy 4.6.** Hyprland 0.57 gives an id only to numbered workspaces; windows on a
+  scratchpad or a named workspace are told apart by its name, so dust shows only on the
+  workspace in front.
 - **A theme switch** or any Hyprland config reload drops the fade and the tint; Window
   Dust gives them again right after.
 - **No dust shows.** Check that **Draw dust** is on (Particles) and that at least one kind
