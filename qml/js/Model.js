@@ -100,6 +100,15 @@ function isExempt(client, cfg) {
   return cfg.exemptFloating === true && client.floating === true;
 }
 
+// Which workspace a window or monitor is on. Hyprland 0.57 gives an id only to numbered
+// workspaces; a named or special one goes by its address or name. -1 when there is none.
+function wsKey(ws) {
+  if (!ws || typeof ws !== "object") return -1;
+  if (typeof ws.id === "number") return ws.id;
+  const name = typeof ws.address === "string" && ws.address !== "" ? ws.address : ws.name;
+  return typeof name === "string" && name !== "" ? name : -1;
+}
+
 // clients (hyprctl -j clients) -> one entry per window, the dustiest first
 function compute(last, clients, clock, cfg) {
   const graceSec = cfg.dustAfterMinutes * 60;
@@ -132,7 +141,7 @@ function compute(last, clients, clock, cfg) {
       w: size[0],
       h: size[1],
       monitor: (typeof c.monitor === "number") ? c.monitor : -1,
-      workspace: (c.workspace && typeof c.workspace.id === "number") ? c.workspace.id : -1
+      workspace: wsKey(c.workspace)
     });
   }
   out.sort(function (a, b) { return b.idleSec - a.idleSec; });

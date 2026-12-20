@@ -236,8 +236,7 @@ Item {
         const ws = {}, byName = {}
         for (let i = 0; i < list.length; i++) {
             const m = list[i]
-            const id = m.activeWorkspace && typeof m.activeWorkspace.id === "number" ? m.activeWorkspace.id : -1
-            ws[m.id] = id
+            ws[m.id] = Model.wsKey(m.activeWorkspace)
             if (m.focused === true) root.focusedMonitor = m.id
             byName[m.name] = { id: m.id, x: m.x, y: m.y, w: m.width, h: m.height }
         }
