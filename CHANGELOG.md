@@ -4,6 +4,14 @@ All notable changes to Window Dust. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [2.0.2] - 2026-12-20
+
+### Fixed
+
+- Works with Omarchy 4.6 and Hyprland 0.57, where only numbered workspaces have an id:
+  the dust of windows on a hidden scratchpad no longer shows over a named workspace, and
+  named and special workspaces are each told apart.
+
 ## [2.0.1] - 2026-11-08
 
 ### Fixed
