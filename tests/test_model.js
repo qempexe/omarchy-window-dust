@@ -97,6 +97,15 @@ eq("dustiest first", e[0].idleSec >= e[e.length - 1].idleSec, true)
 eq("floating exempt", Model.compute(last, clients, clock, Schema.resolve({ exemptFloating: true })).find(x => x.address === "0x3").exempt, true)
 eq("paused is clean", Model.compute(last, clients, clock, Schema.resolve({ enabled: false })).every(x => x.level === 0), true)
 
+// Hyprland 0.57: only numbered workspaces carry an id
+eq("numbered workspace", Model.wsKey({ id: 3, name: "3" }), 3)
+eq("named workspace", Model.wsKey({ address: "name:web", type: "normal", name: "web" }), "name:web")
+eq("special workspace", Model.wsKey({ address: "special:magic", type: "special", name: "special:magic" }), "special:magic")
+eq("no workspace", [Model.wsKey({ address: "", name: "" }), Model.wsKey(null)], [-1, -1])
+const named = Model.compute({}, [Object.assign({}, clients[0], { workspace: { address: "name:web", name: "web" } }),
+  Object.assign({}, clients[1], { address: "0x9", workspace: { address: "special:magic", name: "special:magic" } })], clock, cfg)
+ok("a scratchpad is not the named workspace", named[0].workspace !== named[1].workspace)
+
 // windows in front keep their part of the window behind clean
 const shown = { "0x1": true, "0x2": true, "0x3": true, "0x4": true }
 eq("floating over tiled", Model.occluders(by["0x1"], e, shown).some(r => r[0] === 200 && r[1] === 100 && r[2] === 300 && r[3] === 200), true)
